@@ -21,6 +21,13 @@ DESAFIO QUANT PERFORME/
 └── requirements.txt                # Dependências do projeto
 ```
 
+## Diferenciais Técnicos Implementados
+
+* **Persistência Relacional (SQLite + Índices):** Os dados brutos são ingeridos em banco relacional local (`serie_x` e `serie_y`) com índices compostos em `(CICLO, Data)`, preservando os arquivos CSV originais em modo somente leitura.
+* **Auditoria e Correção Cronológica via SQL:** Os arquivos originais possuem registros em ordem temporal invertida dentro de cada ciclo (`18:15` até `09:00`). O pipeline corrige a sequência diretamente via consulta SQL (`ORDER BY CICLO ASC, Data ASC`) antes de montar os tensores.
+* **Comparação Justa e Baseline Científico:** Todas as estratégias (`Estática`, `Online Contínua` e `ADWIN`) partem exatamente dos mesmos pesos iniciais da LSTM e são contrastadas com um *baseline* de retorno zero (`0%`), isolando erro de magnitude (`MAE`) de poder direcional.
+* **Governança e Privacidade:** O arquivo `.gitignore` bloqueia o versionamento dos CSVs brutos, PDFs do processo seletivo e artefatos binários pesados, mantendo o repositório leve, reproduzível (`requirements.txt`) e em conformidade com a confidencialidade dos dados.
+
 ## Como Executar
 
 1. Instale as dependências:
