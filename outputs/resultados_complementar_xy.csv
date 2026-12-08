@@ -1,0 +1,21 @@
+Base,Legenda,Pct_Vol_1,Auto_Drop_Vol_OBV,Modelo,MAE_h5_pts,Ganho_h5_pts,IC95_Lo,IC95_Hi,Blocos_Pos,MAE_Full_pts,Dir_Acc_h5_%,Maj_Class_%,Padrao_Comprovado
+Padrao_1,Conforme,99.79,True,Persistencia (Piso),949.94,0.0,0.0,0.0,0/5,949.94,51.14,51.14,Piso
+Padrao_1,Conforme,99.79,True,Ridge,936.61,13.33,-4.4,31.92,3/5,936.61,54.29,51.14,Nao
+Padrao_1,Conforme,99.79,True,RandomForest,946.88,3.06,-13.72,20.13,3/5,946.88,53.14,51.14,Nao
+Padrao_1,Conforme,99.79,True,GradientBoosting,956.64,-6.7,-26.74,12.84,1/5,956.64,54.86,51.14,Nao
+Padrao_2,"Nao conforme (X=30m, Y=5m)",99.78,True,Persistencia (Piso),949.94,0.0,0.0,0.0,0/5,949.94,51.14,51.14,Piso
+Padrao_2,"Nao conforme (X=30m, Y=5m)",99.78,True,Ridge,942.56,7.38,-10.78,24.52,3/5,942.56,58.0,51.14,Nao
+Padrao_2,"Nao conforme (X=30m, Y=5m)",99.78,True,RandomForest,944.78,5.15,-10.31,20.2,4/5,944.78,52.0,51.14,Nao
+Padrao_2,"Nao conforme (X=30m, Y=5m)",99.78,True,GradientBoosting,955.53,-5.59,-22.52,11.72,3/5,955.53,52.29,51.14,Nao
+Padrao_3,"Nao conforme (X=60m, Y=5m)",99.78,True,Persistencia (Piso),949.94,0.0,0.0,0.0,0/5,949.94,51.14,51.14,Piso
+Padrao_3,"Nao conforme (X=60m, Y=5m)",99.78,True,Ridge,949.73,0.21,-14.62,14.59,2/5,949.73,54.86,51.14,Nao
+Padrao_3,"Nao conforme (X=60m, Y=5m)",99.78,True,RandomForest,948.69,1.25,-12.47,16.08,2/5,948.69,50.0,51.14,Nao
+Padrao_3,"Nao conforme (X=60m, Y=5m)",99.78,True,GradientBoosting,949.62,0.31,-15.48,15.56,2/5,949.62,51.71,51.14,Nao
+Padrao_4,Conforme,99.79,True,Persistencia (Piso),949.94,0.0,0.0,0.0,0/5,1033.69,51.14,51.14,Piso
+Padrao_4,Conforme,99.79,True,Ridge,936.61,13.33,-4.4,31.92,3/5,1022.24,54.29,51.14,Nao
+Padrao_4,Conforme,99.79,True,RandomForest,946.88,3.06,-13.72,20.13,3/5,1029.76,53.14,51.14,Nao
+Padrao_4,Conforme,99.79,True,GradientBoosting,956.64,-6.7,-26.74,12.84,1/5,1036.67,54.86,51.14,Nao
+Padrao_5,Conforme,99.79,True,Persistencia (Piso),949.94,0.0,0.0,0.0,0/5,1033.69,51.14,51.14,Piso
+Padrao_5,Conforme,99.79,True,Ridge,939.16,10.77,-7.34,29.11,3/5,1025.71,56.57,51.14,Nao
+Padrao_5,Conforme,99.79,True,RandomForest,947.88,2.06,-14.15,18.35,3/5,1033.43,57.14,51.14,Nao
+Padrao_5,Conforme,99.79,True,GradientBoosting,962.16,-12.23,-33.13,7.72,2/5,1042.96,52.0,51.14,Nao

@@ -10,23 +10,48 @@ ARQUIVOS_OBRIGATORIOS = [
     DATA_DIR / "X_WIN$N_Period_5_Padrao_1.csv",
     DATA_DIR / "Y_WIN$N_Period_5_Padrao_1.csv",
 ]
+ARQUIVOS_COMPLEMENTARES = [
+    DATA_DIR / f"{xy}_WIN$N_Period_5_{base}.csv"
+    for base in [f"Padrao_{i}" for i in range(1, 6)]
+    for xy in ("X", "Y")
+]
 
 ETAPAS = [
-    ("1/5 - Ingestao no Banco SQLite", "src/01_ingestao_banco.py"),
-    ("2/5 - Preparacao de Dados e Tensores", "src/02_preparacao_dados.py"),
-    ("3/5 - Treinamento da LSTM Base", "src/03_treino_base.py"),
-    ("4/5 - Simulacao Walk-Forward e ADWIN", "src/04_simulacao_drift.py"),
-    ("5/5 - Geracao dos Graficos Analiticos", "src/05_graficos_relatorio.py"),
+    ("1/6 - Ingestao no Banco SQLite", "src/01_ingestao_banco.py"),
+    ("2/6 - Preparacao de Dados e Tensores", "src/02_preparacao_dados.py"),
+    ("3/6 - Treinamento da LSTM Base", "src/03_treino_base.py"),
+    ("4/6 - Simulacao Walk-Forward e ADWIN", "src/04_simulacao_drift.py"),
+    ("5/6 - Geracao dos Graficos Analiticos", "src/05_graficos_relatorio.py"),
+    (
+        "6/6 - Analise Exploratoria Complementar (5 bases)",
+        "src/06_analise_exploratoria_complementar.py",
+    ),
 ]
 
 
 def verificar_pre_requisitos() -> None:
-    faltantes = [str(arq.relative_to(BASE_DIR)) for arq in ARQUIVOS_OBRIGATORIOS if not arq.exists()]
+    verificacoes = [
+        ("Etapas 1–5 (configuracao de referencia Padrao_1)", ARQUIVOS_OBRIGATORIOS),
+        ("Etapa 6 (analise complementar; Padrao_1 a Padrao_5)", ARQUIVOS_COMPLEMENTARES),
+    ]
+    faltantes = []
+    for etapa, arquivos in verificacoes:
+        ausentes = [
+            str(arq.relative_to(BASE_DIR)) for arq in arquivos if not arq.is_file()
+        ]
+        if ausentes:
+            faltantes.append((etapa, ausentes))
+
     if faltantes:
-        print("\n[ERRO] Arquivos brutos nao encontrados:")
-        for item in faltantes:
-            print(f"  - {item}")
-        print("\nAdicione os CSVs originais na pasta 'Dados-XY-Legendas/' e execute novamente.")
+        print("\n[ERRO] Arquivos CSV obrigatorios nao encontrados:")
+        for etapa, arquivos in faltantes:
+            print(f"\n  {etapa}:")
+            for item in arquivos:
+                print(f"    - {item}")
+        print(
+            "\nAdicione os CSVs originais na pasta 'Dados-XY-Legendas/' "
+            "e execute novamente."
+        )
         sys.exit(1)
 
 
@@ -72,6 +97,7 @@ def executar_pipeline() -> None:
     print("\nArtefatos atualizados em:")
     print("  - database/performe_quant.db")
     print("  - outputs/resultados_metricas.csv")
+    print("  - outputs/resultados_complementar_xy.csv")
     print("  - outputs/figures/*.png\n")
 
 
