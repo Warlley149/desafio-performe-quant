@@ -1,0 +1,12 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+# Arquivos originais nao publicados no repositorio
+Dados-XY-Legendas/*.csv
+*.pdf
+# Artefatos binarios gerados localmente
+database/*.db
+outputs/*.npz
+outputs/weights/*.h5

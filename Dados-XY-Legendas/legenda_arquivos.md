@@ -1,0 +1,71 @@
+## Bases de dados
+
+id_base = 1
+prefixo_arquivo = X_WIN$N_Period_5_
+tag = Padrao_1
+timeframe_atual = M5
+timeframe_anterior = M15
+delta_futuro = 5
+periodo_lenta = 30
+periodo_rapida = 5
+atr_periodo = 30
+ifr_periodo = 30
+suavizacao = Exponencial
+preco_aplicado = MedianPrice
+adx_period = 7
+
+id_base = 2
+prefixo_arquivo = X_WIN$N_Period_5_
+tag = Padrao_2
+timeframe_atual = M30
+timeframe_anterior = M15
+delta_futuro = 5
+periodo_lenta = 30
+periodo_rapida = 5
+atr_periodo = 30
+ifr_periodo = 30
+suavizacao = Exponencial
+preco_aplicado = MedianPrice
+adx_period = 7
+
+id_base = 3
+prefixo_arquivo = X_WIN$N_Period_5_
+tag = Padrao_3
+timeframe_atual = H1
+timeframe_anterior = M15
+delta_futuro = 5
+periodo_lenta = 30
+periodo_rapida = 5
+atr_periodo = 30
+ifr_periodo = 30
+suavizacao = Exponencial
+preco_aplicado = MedianPrice
+adx_period = 7
+
+id_base = 4
+prefixo_arquivo = X_WIN$N_Period_5_
+tag = Padrao_4
+timeframe_atual = M5
+timeframe_anterior = M15
+delta_futuro = 15
+periodo_lenta = 30
+periodo_rapida = 5
+atr_periodo = 30
+ifr_periodo = 30
+suavizacao = Exponencial
+preco_aplicado = MedianPrice
+adx_period = 7
+
+id_base = 5
+prefixo_arquivo = X_WIN$N_Period_5_
+tag = Padrao_5
+timeframe_atual = M5
+timeframe_anterior = M15
+delta_futuro = 15
+periodo_lenta = 21
+periodo_rapida = 7
+atr_periodo = 12
+ifr_periodo = 7
+suavizacao = Exponencial
+preco_aplicado = MedianPrice
+adx_period = 12
